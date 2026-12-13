@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -28,6 +28,7 @@ export type Database = {
           stop_id: string
           tracking_number: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -79,6 +80,7 @@ export type Database = {
           signature_path: string | null
           stop_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempt?: number
           created_at?: string
@@ -135,6 +137,7 @@ export type Database = {
           stop_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -191,6 +194,7 @@ export type Database = {
           user_id: string | null
           vehicle: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           company?: string
@@ -248,6 +252,7 @@ export type Database = {
           route_id: string | null
           speed_mph: number | null
         }
+        ComputedFields: never
         Insert: {
           driver_id: string
           heading_degrees?: number | null
@@ -297,6 +302,7 @@ export type Database = {
           stop_id: string
           weight_lbs: number | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           delivered?: boolean
@@ -338,6 +344,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           vehicle_identifier: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -368,6 +375,7 @@ export type Database = {
           status: Database["public"]["Enums"]["route_status"]
           total_distance_miles: number | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -423,6 +431,7 @@ export type Database = {
           status: string
           vehicle: string
         }
+        ComputedFields: never
         Insert: {
           break_seconds?: number
           break_started_at?: string | null
@@ -494,6 +503,7 @@ export type Database = {
           window_start: string
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           access_notes?: string | null
           address: string
@@ -570,12 +580,15 @@ export type Database = {
     }
     Functions: {
       current_profile_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
       }
       is_apex_staff: { Args: { _user_id: string }; Returns: boolean }
       is_dispatch_supervisor: { Args: { _user_id: string }; Returns: boolean }
-      mark_dispatch_messages_read: { Args: never; Returns: undefined }
+      mark_dispatch_messages_read: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       owns_fleet_object: {
         Args: { _bucket: string; _name: string }
         Returns: boolean
