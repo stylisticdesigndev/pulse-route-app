@@ -13,3 +13,4 @@
 - Ghost playback cursor coordinates originate in viewport space; subtract the shared mobile-frame offset when rendering so simulated taps remain aligned on wide screens.
 - Auth owns the prominent walkthrough trigger beside hands-on exploration; hide the idle floating trigger on auth to avoid duplicate entry points, and keep Ghost's sign-in target aligned with the hands-on button label.
 - Let the managed Vite/TanStack build package its own deployment output; do not add a postbuild copy from the legacy .output/public directory, which the current target does not create.
+- The root URL always redirects to /auth, which remains accessible with saved sessions; pre-trip checks live at /shift-start so operational links do not bypass or loop through the showcase entry.

@@ -52,7 +52,7 @@ function SignIn() {
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      navigate({ to: "/" });
+      navigate({ to: "/shift-start" });
     } catch {
       toast.error("Those credentials didn't match.");
     } finally {

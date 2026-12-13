@@ -101,7 +101,7 @@ export function OffShiftState() {
         title="You're off shift"
         body="Clock in and clear the pre-trip checklist to load today's manifest."
         action={
-          <Link to="/">
+          <Link to="/shift-start">
             <BigButton>Start shift</BigButton>
           </Link>
         }

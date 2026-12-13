@@ -109,7 +109,7 @@ function SummaryScreen() {
           onClick={async () => {
             if (shift) await endShift.mutateAsync(shift.id);
             toast.success("Clocked out • Shift report exported to dispatch");
-            navigate({ to: "/" });
+            navigate({ to: "/shift-start" });
           }}
         >
           <LogOut className="h-5 w-5" /> Clock Out &amp; Export Shift Report

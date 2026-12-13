@@ -175,7 +175,6 @@ function AuthGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     if (!session && !isAuthRoute) navigate({ to: "/auth", replace: true });
-    if (session && isAuthRoute) navigate({ to: "/", replace: true });
   }, [ready, session, isAuthRoute, navigate]);
 
   if (isAuthRoute) return <>{children}</>;
