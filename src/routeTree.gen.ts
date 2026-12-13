@@ -22,6 +22,7 @@ import { Route as ParcelsRouteImport } from './routes/parcels'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShiftStartRouteImport } from './routes/shift-start'
 import { Route as SummaryRouteImport } from './routes/summary'
 import { Route as HelpSeqRouteImport } from './routes/help_.$seq'
 import { Route as HistoryIdRouteImport } from './routes/history_.$id'
@@ -95,6 +96,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShiftStartRoute = ShiftStartRouteImport.update({
+  id: '/shift-start',
+  path: '/shift-start',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SummaryRoute = SummaryRouteImport.update({
   id: '/summary',
   path: '/summary',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/performance': typeof PerformanceRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
+  '/shift-start': typeof ShiftStartRoute
   '/summary': typeof SummaryRoute
   '/help/$seq': typeof HelpSeqRoute
   '/history/$id': typeof HistoryIdRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/performance': typeof PerformanceRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
+  '/shift-start': typeof ShiftStartRoute
   '/summary': typeof SummaryRoute
   '/help/$seq': typeof HelpSeqRoute
   '/history/$id': typeof HistoryIdRoute
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/performance': typeof PerformanceRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
+  '/shift-start': typeof ShiftStartRoute
   '/summary': typeof SummaryRoute
   '/help_/$seq': typeof HelpSeqRoute
   '/history_/$id': typeof HistoryIdRoute
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/profile'
     | '/settings'
+    | '/shift-start'
     | '/summary'
     | '/help/$seq'
     | '/history/$id'
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/profile'
     | '/settings'
+    | '/shift-start'
     | '/summary'
     | '/help/$seq'
     | '/history/$id'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/profile'
     | '/settings'
+    | '/shift-start'
     | '/summary'
     | '/help_/$seq'
     | '/history_/$id'
@@ -281,6 +293,7 @@ export interface RootRouteChildren {
   PerformanceRoute: typeof PerformanceRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
+  ShiftStartRoute: typeof ShiftStartRoute
   SummaryRoute: typeof SummaryRoute
   HelpSeqRoute: typeof HelpSeqRoute
   HistoryIdRoute: typeof HistoryIdRoute
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shift-start': {
+      id: '/shift-start'
+      path: '/shift-start'
+      fullPath: '/shift-start'
+      preLoaderRoute: typeof ShiftStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/summary': {
       id: '/summary'
       path: '/summary'
@@ -449,6 +469,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerformanceRoute: PerformanceRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
+  ShiftStartRoute: ShiftStartRoute,
   SummaryRoute: SummaryRoute,
   HelpSeqRoute: HelpSeqRoute,
   HistoryIdRoute: HistoryIdRoute,
