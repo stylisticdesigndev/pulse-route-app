@@ -171,7 +171,7 @@ export function GhostControls() {
           aria-hidden="true"
           className="pointer-events-none fixed z-[70] h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/70 bg-primary/25 shadow-[0_0_24px_var(--primary)] transition-all duration-700 ease-in-out"
           style={{
-            left: cursor.x,
+            left: `calc(${cursor.x}px - var(--mobile-frame-offset))`,
             top: cursor.y,
             transform: `translate(-50%, -50%) scale(${cursor.pressed ? 0.7 : 1})`,
             opacity: cursor.pressed ? 1 : 0.75,

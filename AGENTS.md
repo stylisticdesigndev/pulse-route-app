@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep all routes and fixed chrome inside the shared, centered mobile frame in RootShell; its transformed containing block prevents wide-screen headers, navigation, and demo controls from escaping the phone canvas.
+- Ghost playback cursor coordinates originate in viewport space; subtract the shared mobile-frame offset when rendering so simulated taps remain aligned on wide screens.
