@@ -196,7 +196,7 @@ export function GhostProvider({ children }: { children: ReactNode }) {
 
       if (window.location.pathname === "/auth") {
         say(1, "Signing in", "One-tap demo sign-in as courier Marcus Vance, Van #408, route RT-8842.");
-        await tap("Demo Courier", 8000);
+        await tap("Explore as Marcus Vance", 8000);
         await sleep(1400);
       }
 

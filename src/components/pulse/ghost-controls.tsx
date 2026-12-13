@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useGhost } from "@/lib/ghost-demo";
+import { useRouterState } from "@tanstack/react-router";
 
 /** How long a step note stays fully visible before it fades away. */
 const FADE_AFTER_MS = 2500;
@@ -17,6 +18,7 @@ const FADE_AFTER_MS = 2500;
 /** Discreet demo trigger, narration, the animated touch indicator, and the stop control. */
 export function GhostControls() {
   const { running, cursor, caption, history, captionsOn, toggleCaptions, start, stop } = useGhost();
+  const isAuthRoute = useRouterState({ select: (state) => state.location.pathname === "/auth" });
 
   /** null = follow the live step; a number = the viewer is reading an earlier note. */
   const [reviewIndex, setReviewIndex] = useState<number | null>(null);
@@ -57,7 +59,7 @@ export function GhostControls() {
 
   return (
     <>
-      {!running ? (
+      {!running && !isAuthRoute ? (
         <button
           onClick={start}
           className="fixed left-3 z-[60] flex h-9 items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 text-[11px] font-semibold text-muted-foreground shadow-lg backdrop-blur"
@@ -65,7 +67,7 @@ export function GhostControls() {
         >
           <Play className="h-3.5 w-3.5 text-primary" strokeWidth={2.6} /> Run Full Experience Demo
         </button>
-      ) : (
+      ) : running ? (
         <div
           className="fixed right-3 z-[60] flex items-center gap-1.5"
           style={{ top: "max(2.75rem, calc(env(safe-area-inset-top) + 0.5rem))" }}
@@ -89,7 +91,7 @@ export function GhostControls() {
             <Square className="h-3 w-3" strokeWidth={3} /> Stop
           </button>
         </div>
-      )}
+      ) : null}
 
       {running && !reviewing && shown?.kind === "role" ? (
         <div className="pointer-events-none fixed inset-0 z-[68] flex items-center justify-center px-6">

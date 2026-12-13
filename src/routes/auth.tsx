@@ -1,10 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { HardHat, Lock, Navigation, ShieldCheck } from "lucide-react";
+import { HardHat, Lock, Navigation, Play, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AppShell, BigButton } from "@/components/pulse/shell";
 import { supabase } from "@/integrations/supabase/client";
 import { startDemoSession } from "@/lib/demo-session";
+import { useGhost } from "@/lib/ghost-demo";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -13,13 +14,15 @@ export const Route = createFileRoute("/auth")({
       {
         name: "description",
         content:
-          "Sign in to PulseRoute to load your Apex Move Dynamics manifest, or open the read-only demo courier session.",
+          "Watch the PulseRoute courier-to-dispatch walkthrough, explore as Marcus Vance, or sign in with Apex Move Dynamics staff credentials.",
       },
       { property: "og:title", content: "PulseRoute — Driver Sign In" },
       {
         property: "og:description",
         content: "Secure sign-in for Apex Move Dynamics couriers and dispatch supervisors.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SignIn,
@@ -27,6 +30,7 @@ export const Route = createFileRoute("/auth")({
 
 function SignIn() {
   const navigate = useNavigate();
+  const { start, running } = useGhost();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<"demo" | "password" | null>(null);
@@ -69,6 +73,27 @@ function SignIn() {
           </div>
         </div>
 
+        <section aria-labelledby="explore-title" className="space-y-4 rounded-xl border border-border bg-card p-4">
+          <div>
+            <h2 id="explore-title" className="text-lg font-bold">Explore PulseRoute</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Watch the experience or try it yourself. No account needed.</p>
+          </div>
+          <div className="space-y-2">
+            <BigButton onClick={start} disabled={busy !== null || running} className="text-sm">
+              <Play className="h-5 w-5 shrink-0" strokeWidth={2.5} />
+              Run Full Experience Demo
+            </BigButton>
+            <p className="text-xs leading-relaxed text-muted-foreground">Watch the courier-to-dispatch walkthrough automatically.</p>
+          </div>
+          <div className="space-y-2">
+            <BigButton tone="ghost" onClick={signInDemo} disabled={busy !== null} className="text-sm">
+              <HardHat className="h-5 w-5 shrink-0" strokeWidth={2.5} />
+              {busy === "demo" ? "Opening demo session…" : "Explore as Marcus Vance"}
+            </BigButton>
+            <p className="text-xs leading-relaxed text-muted-foreground">Try the courier experience yourself.</p>
+          </div>
+        </section>
+
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <ShieldCheck className="h-4 w-4 text-[color:var(--success,#10B981)]" />
@@ -79,11 +104,6 @@ function SignIn() {
             readable once you sign in.
           </p>
         </div>
-
-        <BigButton onClick={signInDemo} disabled={busy !== null}>
-          <HardHat className="h-5 w-5" strokeWidth={2.5} />
-          {busy === "demo" ? "Opening demo session…" : "Sign in as Demo Courier (Marcus Vance)"}
-        </BigButton>
 
         <form onSubmit={signInPassword} className="space-y-3">
           <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">

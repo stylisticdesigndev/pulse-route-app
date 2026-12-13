@@ -11,3 +11,4 @@
 
 - Keep all routes and fixed chrome inside the shared, centered mobile frame in RootShell; its transformed containing block prevents wide-screen headers, navigation, and demo controls from escaping the phone canvas.
 - Ghost playback cursor coordinates originate in viewport space; subtract the shared mobile-frame offset when rendering so simulated taps remain aligned on wide screens.
+- Auth owns the prominent walkthrough trigger beside hands-on exploration; hide the idle floating trigger on auth to avoid duplicate entry points, and keep Ghost's sign-in target aligned with the hands-on button label.
